@@ -26,8 +26,43 @@
 - Создание адаптера, который не полностью реализует необходимые операции исходного объекта.
 - Использование паттерна там, где достаточно простого вызова метода или преобразования значения.
 
-## **4. Схема паттерна**
+## 4. Схема паттерна
 
+```mermaid
+classDiagram
+    direction TB
+
+    class GradeSystem {
+        <<interface>>
+        +get_grade(student_id) str
+    }
+
+    class OldGradeSystem {
+        +get_old_grade(student_id) int
+    }
+
+    class GradeAdapter {
+        -old_system: OldGradeSystem
+        +get_grade(student_id) str
+    }
+
+    class StudentPortal {
+        +show_grade(student_id)
+    }
+
+    GradeSystem <|.. GradeAdapter
+    GradeAdapter o--> OldGradeSystem : использует
+    StudentPortal --> GradeSystem : обращается
+```
+
+На схеме:
+
+- `GradeSystem` — интерфейс новой системы, который определяет метод `get_grade()`.
+- `OldGradeSystem` — существующая система университета с методом `get_old_grade()`.
+- `GradeAdapter` — адаптер, который преобразует результат старой системы в формат новой.
+- `StudentPortal` — личный кабинет студента, который использует единый интерфейс.
+
+Таким образом, новая система может работать со старой без изменения её исходного кода.
 
 ## **5. Формулировка задачи**
 
