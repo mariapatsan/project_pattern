@@ -59,52 +59,43 @@ for animal in animals:
 
 ## Учебное задание
 
-Создайте программу для работы с разными видами уведомлений.
-
-1. Создайте базовый класс `Notification` с методом `send() -> str`, который возвращает сообщение `"Отправка уведомления"`.
-2. Создайте три дочерних класса:
-   - `EmailNotification` — метод `send()` возвращает `"Отправка по электронной почте"`;
-   - `SMSNotification` — метод `send()` возвращает `"Отправка SMS"`;
-   - `PushNotification` — метод `send()` возвращает `"Отправка push-уведомления"`.
-3. В каждом дочернем классе переопределите метод `send()`.
-4. Создайте объекты всех трёх дочерних классов и поместите их в один список с аннотацией типа `list[Notification]`.
-5. С помощью цикла вызовите метод `send()` для каждого объекта и выведите результаты на экран.
-6. Добавьте аннотации типов для классов, методов, переменных и возвращаемых значений.
-7. Добавьте тесты с помощью `assert`, чтобы проверить:
-   - создание объектов всех трёх классов;
-   - принадлежность объектов к базовому классу `Notification`;
-   - наличие правильной реализации метода `send()` у каждого объекта;
-   - корректность результатов вызова метода.
+1. Создайте базовый класс `StudyFormat`.
+2. Добавьте метод `get_description(self) -> str`, который возвращает описание формы обучения.
+3. Создайте три дочерних класса:
+   - `FullTime` — очная форма обучения;
+   - `PartTime` — заочная форма обучения;
+   - `DistanceLearning` — дистанционная форма обучения.
+4. В каждом дочернем классе переопределите метод `get_description()`, чтобы он возвращал собственное описание соответствующей формы обучения.
+5. Создайте список `formats: list[StudyFormat]`, содержащий объекты всех трёх классов.
+6. С помощью цикла вызовите метод `get_description()` для каждого объекта и выведите результаты на экран.
+7. Добавьте аннотации типов для параметров, переменных и возвращаемых значений методов.
+8. Добавьте тесты с помощью `assert`, чтобы проверить:
+   - корректность создания объектов всех трёх классов;
+   - принадлежность каждого объекта к базовому классу `StudyFormat`;
+   - наличие метода `get_description()` у каждого объекта;
+   - получение правильного описания для каждой формы обучения;
+   - различие результатов работы переопределённых методов.
 
 ## Тестирование результата
 
 ```python
-# Создание объектов
-email = EmailNotification()
-sms = SMSNotification()
-push = PushNotification()
-
-# Проверка принадлежности к базовому классу
-assert isinstance(email, Notification)
-assert isinstance(sms, Notification)
-assert isinstance(push, Notification)
-
-# Проверка результатов работы методов
-assert email.send() == "Отправка по электронной почте"
-assert sms.send() == "Отправка SMS"
-assert push.send() == "Отправка push-уведомления"
-
-# Проверка полиморфизма через общий список
-notifications: list[Notification] = [email, sms, push]
-
-results: list[str] = [notification.send() for notification in notifications]
-
-assert len(results) == 3
-assert results == [
-    "Отправка по электронной почте",
-    "Отправка SMS",
-    "Отправка push-уведомления"
+formats: list[StudyFormat] = [
+    FullTime(),
+    PartTime(),
+    DistanceLearning()
 ]
+
+assert len(formats) == 3
+
+assert isinstance(formats[0], StudyFormat)
+assert isinstance(formats[1], StudyFormat)
+assert isinstance(formats[2], StudyFormat)
+
+assert formats[0].get_description() == "Очное обучение"
+assert formats[1].get_description() == "Заочное обучение"
+assert formats[2].get_description() == "Дистанционное обучение"
+
+assert len(set(item.get_description() for item in formats)) == 3
 
 print("Все тесты пройдены!")
 ```
