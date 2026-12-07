@@ -53,7 +53,34 @@
 **Пример проверок:**
 
 ```python
+# Создание объектов
+email = EmailNotification()
+sms = SMSNotification()
+push = PushNotification()
 
+# Проверка принадлежности к базовому классу
+assert isinstance(email, Notification)
+assert isinstance(sms, Notification)
+assert isinstance(push, Notification)
+
+# Проверка результатов работы методов
+assert email.send() == "Отправка по электронной почте"
+assert sms.send() == "Отправка SMS"
+assert push.send() == "Отправка push-уведомления"
+
+# Проверка полиморфизма через общий список
+notifications: list[Notification] = [email, sms, push]
+
+results: list[str] = [notification.send() for notification in notifications]
+
+assert len(results) == 3
+assert results == [
+    "Отправка по электронной почте",
+    "Отправка SMS",
+    "Отправка push-уведомления"
+]
+
+print("Все тесты пройдены!")
 ```
 
 
