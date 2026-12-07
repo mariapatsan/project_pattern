@@ -19,7 +19,33 @@
 ## **Пример**
 
 ```python
+class Animal:
+    """Базовый класс для животных"""
 
+    def speak(self) -> str:
+        return "Животное издает звук"
+
+
+class Dog(Animal):
+    """Класс собаки"""
+
+    def speak(self) -> str:
+        return "Гав!"
+
+
+class Cat(Animal):
+    """Класс кошки"""
+
+    def speak(self) -> str:
+        return "Мяу!"
+
+
+# Создание объектов
+animals: list[Animal] = [Dog(), Cat(), Animal()]
+
+# Вызов одного метода для разных объектов
+for animal in animals:
+    print(animal.speak())
 ```
 
 ## **Шаги в программе**
