@@ -61,3 +61,29 @@ grades (список целых чисел) — оценки студента.
 Студент Иван (группа P3210), средний балл: 4.5.
 
 5. В блоке проверки (под классом) создайте двух студентов с разными данными, выведите каждого через print(), а также выведите Student.university и s1.university, чтобы убедиться, что атрибут класса доступен и через класс, и через экземпляр.
+
+## Тестирование результата
+
+``` python
+# Проверка создания объекта
+assert isinstance(book1, Book)
+
+# Проверка типов атрибутов
+assert isinstance(book1.title, str)
+assert isinstance(book1.author, str)
+assert isinstance(book1.pages, int)
+
+# Проверка значений атрибутов
+assert book1.title == "Война и мир"
+assert book1.author == "Лев Толстой"
+assert book1.pages == 1052
+
+# Проверка атрибута класса
+assert Book.material == "paper"
+assert book1.material == "paper"
+
+# Проверка строкового представления объекта
+assert str(book1) == "«Война и мир» — Лев Толстой, 1052 стр."
+
+print("Все тесты пройдены!")
+```
