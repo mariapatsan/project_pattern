@@ -57,16 +57,42 @@ print(Library.is_open(20))
 ## Учебное задание
 
 Создайте класс `University`, который будет использоваться без создания экземпляров.
-
-1. Добавьте атрибуты класса:
-
-`name` — название университета;
-
-`students_count` — количество студентов;
-
-`city` — город, в котором находится университет.
-
-2. Создайте статический метод `get_info()`, который возвращает общую информацию об университете.
-3. Создайте статический метод `is_student_count_valid(count)`, который проверяет, что переданное количество студентов больше нуля. Метод должен возвращать `True` или `False`.
-4. Обратитесь к атрибутам и методам через имя класса `University`, не создавая его экземпляров.
+1. Добавьте атрибуты класса с указанием типов данных:
+   - `name: str` — название университета;
+   - `students_count: int` — количество студентов;
+   - `city: str` — город, в котором находится университет.
+2. Создайте статический метод `get_info() -> str`, который возвращает общую информацию об университете.
+3. Создайте статический метод `is_student_count_valid(count: int) -> bool`, который проверяет, что переданное количество студентов больше нуля. Метод должен возвращать True или False.
+4. Обратитесь к атрибутам и методам через имя класса University, не создавая его экземпляров.
 5. Выведите результаты работы методов на экран.
+6. Добавьте тесты с помощью `assert`, чтобы проверить:
+   - правильность типов и значений атрибутов класса;
+   - корректность работы метода `get_info()`;
+   - что метод `is_student_count_valid()` возвращает True для положительного числа студентов;
+   - что метод возвращает False для нуля и отрицательного числа.
+  
+## Тестирование результата
+
+``` python
+# Проверка типов атрибутов
+assert isinstance(University.name, str)
+assert isinstance(University.students_count, int)
+assert isinstance(University.city, str)
+
+# Проверка значений атрибутов
+assert University.name == "Московский государственный университет"
+assert University.students_count == 30000
+assert University.city == "Москва"
+
+# Проверка метода get_info()
+assert isinstance(University.get_info(), str)
+assert "Московский государственный университет" in University.get_info()
+assert "Москва" in University.get_info()
+
+# Проверка метода is_student_count_valid()
+assert University.is_student_count_valid(1000) is True
+assert University.is_student_count_valid(0) is False
+assert University.is_student_count_valid(-10) is False
+
+print("Все тесты пройдены!")
+```
