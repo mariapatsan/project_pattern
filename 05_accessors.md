@@ -20,7 +20,39 @@
 ## **Пример**
 
 ```python
+class Student:
+    """Класс для хранения информации о студенте"""
 
+    def __init__(self, name: str, age: int) -> None:
+        self.name = name
+        self._age = age
+
+    # Getter
+    @property
+    def age(self) -> int:
+        return self._age
+
+    # Setter
+    @age.setter
+    def age(self, value: int) -> None:
+        if value < 16:
+            raise ValueError("Возраст студента не может быть меньше 16 лет")
+        self._age = value
+
+    # Deleter
+    @age.deleter
+    def age(self) -> None:
+        del self._age
+
+
+student = Student("Анна", 20)
+
+print(student.age)
+
+student.age = 21
+print(student.age)
+
+del student.age
 ```
 
 ## **Шаги в программе**
@@ -54,5 +86,30 @@
 **Пример проверок:**
 
 ```python
+# Создание объекта
+product = Product("Ноутбук", 75000.0)
 
+# Проверка атрибутов
+assert isinstance(product.name, str)
+assert isinstance(product.price, float)
+assert product.name == "Ноутбук"
+assert product.price == 75000.0
+
+# Проверка setter
+product.price = 80000.0
+assert product.price == 80000.0
+
+# Проверка некорректного значения
+try:
+    product.price = -100.0
+except ValueError:
+    pass
+else:
+    raise AssertionError("Ожидалась ошибка ValueError")
+
+# Проверка deleter
+del product.price
+assert not hasattr(product, "_price")
+
+print("Все тесты пройдены!")
 ```
